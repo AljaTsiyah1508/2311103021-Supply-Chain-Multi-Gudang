@@ -1,0 +1,680 @@
+{
+  "info": {
+    "name": "WMS - Warehouse Management System",
+    "_postman_id": "wms-collection-2024",
+    "description": "Collection lengkap untuk testing semua endpoint API Warehouse Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@wms.com\",\n  \"password\": \"password123\",\n  \"role\": \"admin\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('token', res.token);",
+                  "  console.log('Token saved:', res.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@wms.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Users",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/users/profile", "host": ["{{base_url}}"], "path": ["api", "users", "profile"] }
+          }
+        },
+        {
+          "name": "Get All Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/users?page=1&limit=10&search=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User Role (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/users/1/role", "host": ["{{base_url}}"], "path": ["api", "users", "1", "role"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"gudang\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/users/1", "host": ["{{base_url}}"], "path": ["api", "users", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏭 Suppliers",
+      "item": [
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/suppliers", "host": ["{{base_url}}"], "path": ["api", "suppliers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_supplier\": \"PT Maju Jaya\",\n  \"alamat\": \"Jl. Industri No. 10, Jakarta\",\n  \"telepon\": \"02112345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/suppliers?page=1&limit=10&search=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "suppliers"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/suppliers/1", "host": ["{{base_url}}"], "path": ["api", "suppliers", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_supplier\": \"PT Maju Jaya Updated\",\n  \"alamat\": \"Jl. Industri No. 20, Surabaya\",\n  \"telepon\": \"03112345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/suppliers/1", "host": ["{{base_url}}"], "path": ["api", "suppliers", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏢 Gudang",
+      "item": [
+        {
+          "name": "Create Gudang",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/gudang", "host": ["{{base_url}}"], "path": ["api", "gudang"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_gudang\": \"Gudang Utama\",\n  \"lokasi\": \"Jl. Pergudangan No. 1, Bekasi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Gudang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/gudang?page=1&limit=10&search=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "gudang"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Gudang",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/gudang/1", "host": ["{{base_url}}"], "path": ["api", "gudang", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_gudang\": \"Gudang Utama Revisi\",\n  \"lokasi\": \"Jl. Pergudangan No. 5, Bekasi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Gudang",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/gudang/1", "host": ["{{base_url}}"], "path": ["api", "gudang", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📦 Barang",
+      "item": [
+        {
+          "name": "Create Barang",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/barang", "host": ["{{base_url}}"], "path": ["api", "barang"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_barang\": \"Laptop Asus VivoBook\",\n  \"harga\": 8500000,\n  \"stok\": 50,\n  \"supplier_id\": 1,\n  \"kategori_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Barang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang?page=1&limit=10&search=&kategori_id=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "kategori_id", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Barang with Filter Kategori",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang?page=1&limit=10&search=laptop&kategori_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "laptop" },
+                { "key": "kategori_id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Barang",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/barang/1", "host": ["{{base_url}}"], "path": ["api", "barang", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_barang\": \"Laptop Asus VivoBook Pro\",\n  \"harga\": 9500000,\n  \"stok\": 45,\n  \"supplier_id\": 1,\n  \"kategori_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Barang",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/barang/1", "host": ["{{base_url}}"], "path": ["api", "barang", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Stok Gudang",
+      "item": [
+        {
+          "name": "Create Stok Gudang",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/stok-gudang", "host": ["{{base_url}}"], "path": ["api", "stok-gudang"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barang_id\": 1,\n  \"gudang_id\": 1,\n  \"stok\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Stok Gudang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/stok-gudang", "host": ["{{base_url}}"], "path": ["api", "stok-gudang"] }
+          }
+        },
+        {
+          "name": "Update Stok Gudang",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/stok-gudang/1", "host": ["{{base_url}}"], "path": ["api", "stok-gudang", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barang_id\": 1,\n  \"gudang_id\": 1,\n  \"stok\": 150\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Stok Gudang",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/stok-gudang/1", "host": ["{{base_url}}"], "path": ["api", "stok-gudang", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛒 Purchase Order",
+      "item": [
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/purchase-order", "host": ["{{base_url}}"], "path": ["api", "purchase-order"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_id\": 1,\n  \"barang_id\": 1,\n  \"qty\": 20\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Purchase Order",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/purchase-order?page=1&limit=10&search=&status=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "purchase-order"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "status", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get PO Filter by Status (pending)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/purchase-order?page=1&limit=10&status=pending",
+              "host": ["{{base_url}}"],
+              "path": ["api", "purchase-order"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "status", "value": "pending" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Status PO → approved",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/purchase-order/1/status", "host": ["{{base_url}}"], "path": ["api", "purchase-order", "1", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Status PO → received",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/purchase-order/1/status", "host": ["{{base_url}}"], "path": ["api", "purchase-order", "1", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"received\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Status PO → cancelled",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/purchase-order/1/status", "host": ["{{base_url}}"], "path": ["api", "purchase-order", "1", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📥 Barang Masuk",
+      "item": [
+        {
+          "name": "Create Barang Masuk",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/barang-masuk", "host": ["{{base_url}}"], "path": ["api", "barang-masuk"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_id\": 1,\n  \"barang_id\": 1,\n  \"gudang_id\": 1,\n  \"qty\": 20\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Barang Masuk",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang-masuk?page=1&limit=10&search=&gudang_id=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang-masuk"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "gudang_id", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Barang Masuk Filter Gudang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang-masuk?page=1&limit=10&gudang_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang-masuk"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "gudang_id", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📤 Barang Keluar",
+      "item": [
+        {
+          "name": "Create Barang Keluar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/barang-keluar", "host": ["{{base_url}}"], "path": ["api", "barang-keluar"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barang_id\": 1,\n  \"gudang_id\": 1,\n  \"qty\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Barang Keluar",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang-keluar?page=1&limit=10&search=&gudang_id=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang-keluar"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "gudang_id", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Barang Keluar Filter Gudang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/barang-keluar?page=1&limit=10&gudang_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "barang-keluar"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "gudang_id", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔄 Mutasi Gudang",
+      "item": [
+        {
+          "name": "Create Mutasi Gudang",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/mutasi-gudang", "host": ["{{base_url}}"], "path": ["api", "mutasi-gudang"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barang_id\": 1,\n  \"gudang_asal_id\": 1,\n  \"gudang_tujuan_id\": 2,\n  \"qty\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Mutasi Gudang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/mutasi-gudang", "host": ["{{base_url}}"], "path": ["api", "mutasi-gudang"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Laporan",
+      "item": [
+        {
+          "name": "Laporan Stok Kritis (< 10)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/laporan/stok-kritis", "host": ["{{base_url}}"], "path": ["api", "laporan", "stok-kritis"] }
+          }
+        },
+        {
+          "name": "Laporan Stok Minimum (<= 5)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/laporan/stok-minimum", "host": ["{{base_url}}"], "path": ["api", "laporan", "stok-minimum"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📜 Riwayat",
+      "item": [
+        {
+          "name": "Get Riwayat Pergerakan Stok",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/riwayat", "host": ["{{base_url}}"], "path": ["api", "riwayat"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Audit Log",
+      "item": [
+        {
+          "name": "Get Audit Log (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/audit-log?page=1&limit=10&search=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit-log"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Audit Log Filter by Aksi",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/audit-log?page=1&limit=10&search=CREATE_BARANG",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit-log"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "CREATE_BARANG" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
