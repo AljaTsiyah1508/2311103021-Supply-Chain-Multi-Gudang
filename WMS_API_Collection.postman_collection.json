@@ -221,7 +221,7 @@
             "url": { "raw": "{{base_url}}/api/gudang/1", "host": ["{{base_url}}"], "path": ["api", "gudang", "1"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nama_gudang\": \"Gudang Utama Revisi\",\n  \"lokasi\": \"Jl. Pergudangan No. 5, Bekasi\"\n}"
+              "raw": "{\n  \"nama_gudang\": \"Gudang Utama \",\n  \"lokasi\": \"Jl. Pergudangan No. 5, Bekasi\"\n}"
             }
           }
         },

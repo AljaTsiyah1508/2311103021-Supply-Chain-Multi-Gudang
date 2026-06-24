@@ -1,4 +1,4 @@
-// controllers/suppliersController.js — REVISI
+// controllers/suppliersController.js — 
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 
@@ -83,7 +83,7 @@ exports.updateSupplier = (req, res) => {
   const { id } = req.params;
   const { nama_supplier, alamat, telepon } = req.body;
 
-  // validasi — REVISI: dulu tidak ada
+  // validasi — 
   if (!nama_supplier || !alamat || !telepon) {
     return res.status(400).json({ message: "Semua field wajib diisi" });
   }

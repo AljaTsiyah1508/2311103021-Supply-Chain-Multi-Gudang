@@ -1,4 +1,3 @@
-// controllers/barangKeluarController.js — REVISI
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 

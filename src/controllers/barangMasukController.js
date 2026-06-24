@@ -1,8 +1,7 @@
-// controllers/barangMasukController.js — REVISI
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 
-// CREATE BARANG MASUK
+//BARANG MASUK
 exports.createBarangMasuk = (req, res) => {
   const { po_id, barang_id, gudang_id, qty } = req.body;
 
@@ -64,7 +63,7 @@ exports.createBarangMasuk = (req, res) => {
   });
 };
 
-// READ ALL BARANG MASUK — dengan search, filter gudang, pagination
+// READ BARANG MASUK — search, filter gudang, pagination
 exports.getBarangMasuk = (req, res) => {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;

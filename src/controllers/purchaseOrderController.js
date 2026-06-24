@@ -1,4 +1,4 @@
-// controllers/purchaseOrderController.js — REVISI
+// controllers/purchaseOrderController.js — 
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 
@@ -111,7 +111,7 @@ exports.updateStatusPurchaseOrder = (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
 
-  // validasi — REVISI: dulu tidak ada
+  // validasi — 
   const validStatus = ["pending", "approved", "received", "cancelled"];
   if (!status) {
     return res.status(400).json({ message: "Status wajib diisi" });

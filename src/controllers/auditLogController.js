@@ -1,6 +1,4 @@
 const db = require("../config/database");
-
-// Helper: Catat aktivitas (dipanggil dari controller lain)
 exports.logActivity = (user_id, aksi, keterangan) => {
   const sql = `
     INSERT INTO audit_log (user_id, aksi, keterangan, created_at) 

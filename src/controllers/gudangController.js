@@ -1,4 +1,3 @@
-// controllers/gudangController.js — REVISI
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 
@@ -83,7 +82,7 @@ exports.updateGudang = (req, res) => {
   const { id } = req.params;
   const { nama_gudang, lokasi } = req.body;
 
-  // validasi — REVISI: dulu tidak ada
+  // validasi — 
   if (!nama_gudang || !lokasi) {
     return res.status(400).json({ message: "Semua field wajib diisi" });
   }

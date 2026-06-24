@@ -1,4 +1,3 @@
-// controllers/barangController.js — REVISI
 const db = require("../config/database");
 const { logActivity } = require("./auditLogController");
 
@@ -112,7 +111,7 @@ exports.updateBarang = (req, res) => {
   const { id } = req.params;
   const { nama_barang, harga, stok, supplier_id, kategori_id } = req.body;
 
-  // validasi — REVISI: dulu tidak ada validasi di update
+  // validasi
   if (!nama_barang || !harga || stok == null || !supplier_id || !kategori_id) {
     return res.status(400).json({ message: "Semua field wajib diisi" });
   }
